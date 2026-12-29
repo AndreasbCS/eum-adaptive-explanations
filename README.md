@@ -125,7 +125,7 @@ python run_experiments.py analyze --experiment results/experiments/pilot
 Choose an unused output directory. Verification checks source provenance and runtime versions. Read the [compatibility notes](docs/COMMANDS.md#resuming-prior-runs) before resuming older runs.
 
 
-## Experimental results and reproducibility
+## Experimental results and reproduction
 
 [Experimental data, figures and analyses](docs/studies/paper-2027/README.md)
 are available for the two experiments reported in our 2027 paper
