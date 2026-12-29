@@ -147,11 +147,11 @@ python -m experiments.paper-2027 --recompose
 
 No API credentials are required.
 
-For instructions on rerunning the experiments, see
-- [Dialogue ablations](docs/studies/DIALOGUE_ABLATIONS.md)
-- [Ablation comparisons](docs/studies/DIALOGUE_ABLATION_COMPARISON.md),
-- [Explanation quality study](docs/studies/EXPLANATION_QUALITY_STUDY.md)
-- [Dialogue quality analysis](docs/studies/DIALOGUE_QUALITY_ANALYSIS.md).
+For instructions on rerunning the experiments, see:
+- [Dialogue ablations](docs/studies/DIALOGUE_ABLATIONS.md) – EUM dependencies, strategies and scalability.
+- [Ablation comparisons](docs/studies/DIALOGUE_ABLATION_COMPARISON.md) – Matched comparisons and parameter sensitivity.
+- [Explanation quality study](docs/studies/EXPLANATION_QUALITY_STUDY.md) – Strategy evaluation using the Iris dataset.
+- [Dialogue quality analysis](docs/studies/DIALOGUE_QUALITY_ANALYSIS.md) – Controllability and coherence-related metrics.
 
 ## Repository layout
 
