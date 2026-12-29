@@ -189,6 +189,3 @@ adaptive-explanations/
 
 Use a fresh directory so older modules cannot shadow the current packages. Keep results and private settings separate. Reinstall editable packages from the new checkout, restart the Python kernel and reload the browser tab. See [import compatibility](docs/developer/ARCHITECTURE.md#python-imports) and [launcher migration](docs/COMMANDS.md).
 
-## Publication and licensing
-
-This distribution does not yet include a project licence or a preferred citation. External libraries retain their own licences.
