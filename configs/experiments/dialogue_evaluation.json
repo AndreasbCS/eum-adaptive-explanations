@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "budget": 48,
+  "topics": [1, 2, 3],
+  "bank_sizes": [1, 2, 3],
+  "strategies": ["adaptive", "fixed_once", "fixed_twice"],
+  "dependency_profiles": ["minimal", "pen_nep"],
+  "user_profiles": ["positive", "negative_then_positive"],
+  "threshold": "4/5",
+  "stress_profiles": ["persistent_negative", "alternating", "uncertain_then_positive", "mixed"],
+  "threshold_levels": ["3/5", "7/10", "4/5", "9/10", "19/20"]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "probability_denominator": 200,
+  "replicates": 10000,
+  "thresholds": ["4/5", "9/10"],
+  "bank": 3,
+  "topics": 5,
+  "scale_max_topics": 100,
+  "scale_probability": "9/10",
+  "runtime_repetitions": 7,
+  "reference_samples_per_condition": 64
+}

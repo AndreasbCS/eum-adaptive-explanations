@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "condition": "full",
+    "observation_model": "pen_nep",
+    "threshold": "4/5",
+    "max_attempts": 2,
+    "xai_backend": "exact",
+    "qbaf_backend": "reference"
+  },
+  "factors": {
+    "scenario": ["iris_classification@2", "iris_granular@1"],
+    "profile": ["positive", "negative_then_positive", "persistent_negative"],
+    "budget": [24, 36]
+  },
+  "repetitions": 1
+}

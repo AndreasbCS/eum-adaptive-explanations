@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "budget": 24,
+    "threshold": "19/20",
+    "max_attempts": 2,
+    "xai_backend": "exact",
+    "qbaf_backend": "reference"
+  },
+  "factors": {
+    "scenario": [
+      "synthetic_machine@1",
+      "iris_classification@2"
+    ],
+    "observation_model": [
+      "minimal",
+      "pen",
+      "nep",
+      "pen_nep"
+    ],
+    "condition": [
+      "fixed",
+      "eum",
+      "quality",
+      "full"
+    ],
+    "profile": [
+      "positive_then_negative",
+      "alternating"
+    ]
+  },
+  "repetitions": 1
+}

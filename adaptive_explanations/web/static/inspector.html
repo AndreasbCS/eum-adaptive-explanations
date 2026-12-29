@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal dialogue inspector</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f7;--white:#fff;--ink:#172a38;--muted:#647783;--line:#dce4e8;--accent:#245d51;--green:#19805e;--red:#b6434b;--blue:#286ca1}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,a,input{font:inherit}button,.file{cursor:pointer;background:white;border:1px solid var(--line);border-radius:7px;padding:8px 12px;color:var(--ink);font-weight:550;white-space:nowrap}button:hover,.file:hover{border-color:var(--accent);background:#f2f8f6}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,.file:focus-within{outline:2px solid #6fae99;outline-offset:2px}button.primary{color:white;background:var(--accent);border-color:var(--accent)}a{color:var(--accent);text-decoration:none;font-weight:600}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.4px}h2{font-size:16px}h3{font-size:13px;font-weight:650}small,.muted{color:var(--muted);font-size:12px}.header{background:#fff;border-bottom:1px solid var(--line);padding:17px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.tools,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spread{justify-content:space-between}.workspace{max-width:1700px;margin:auto;padding:18px 22px 35px}.notice{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:white;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice.ok{border-color:#b3dcc9;background:#f0fbf4}.notice.fail{border-color:#ecc3c3;background:#fff2f2;color:#8e3039}.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}.panelHead{padding:13px 15px;border-bottom:1px solid var(--line)}.timeline{max-height:calc(100vh - 230px);min-height:230px;overflow:auto;padding:9px}.step{width:100%;text-align:left;white-space:normal;display:grid;grid-template-columns:32px minmax(0,1fr);gap:9px;padding:11px 9px;margin:3px 0;border:1px solid transparent;border-radius:8px;font-weight:400}.step:hover{background:#f5f8fa}.step.selected{border-color:#74aa99;background:#e9f4f0;box-shadow:inset 3px 0 #29755e}.step .num{font:600 12px/24px ui-monospace,monospace;text-align:center;border-radius:6px;background:#e8eef0;height:24px;color:#425865}.step.selected .num{background:#245d51;color:white}.step strong{font-size:12px}.step .preview{font-size:12px;line-height:1.45;margin-top:3px;color:#435762;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ua{color:#7650a4}.xa{color:#216f80}.tag{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}.controls{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:center;flex-wrap:wrap}.controls input[type=range]{accent-color:var(--accent);flex:1;min-width:80px}.right{display:grid;gap:15px;min-width:0}.graphWrap{overflow:auto;max-height:550px;min-height:250px;background:#f8fafb;padding:12px;overscroll-behavior:contain}.graphWrap svg{display:block;max-width:none}.legend{display:flex;gap:9px 16px;flex-wrap:wrap;padding:9px 15px;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid currentColor}.edgeKey{font-size:18px;font-weight:700;line-height:1}.detailGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.body{padding:14px 15px;overflow-wrap:anywhere}.kv{display:grid;grid-template-columns:115px minmax(0,1fr);gap:7px 10px;margin:0;font-size:13px}.kv dt{color:var(--muted)}.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.block{padding:12px 0;border-top:1px solid var(--line);margin-top:12px}.block h3{margin-bottom:5px}.utterance{border-left:3px solid #7db2a4;padding:8px 11px;background:#f2f8f5;white-space:pre-wrap}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;overflow-wrap:anywhere}.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #e8edef;vertical-align:top}th{color:var(--muted);font-size:11px;font-weight:650}td.score{font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:0}tr.new{background:#f0faf4}ul{margin:6px 0;padding-left:19px}li{margin:3px 0}details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:var(--accent)}pre{font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f8;padding:10px;border-radius:6px}.empty{padding:40px 18px;text-align:center;color:var(--muted)}.selected-node{padding:9px 15px;border-top:1px solid var(--line);font-size:12px;min-height:37px}.badge{display:inline-block;color:#245d51;background:#e7f1ec;border-radius:5px;font-size:11px;padding:3px 7px;font-weight:600}.badge.warn{color:#7d4a19;background:#fff0d9}.file input{position:absolute;width:1px;height:1px;opacity:0}.mode{font-size:12px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:1050px){.grid{grid-template-columns:250px minmax(0,1fr)}.detailGrid{grid-template-columns:1fr}}@media(max-width:720px){.header{padding:13px}.workspace{padding:12px}.grid{grid-template-columns:1fr}.timeline{display:flex;max-height:175px;min-height:0;gap:5px;overflow:auto}.step{min-width:190px;max-width:220px}.detailGrid{grid-template-columns:1fr}.graphWrap{max-height:420px}.kv{grid-template-columns:90px minmax(0,1fr)}}
+.sourcebar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:11px 14px;margin-bottom:12px}.sourcebar label{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.sourcebar select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);max-width:100%}.sourcebar #sourceStatus{margin:auto 0 auto auto}@media(max-width:720px){.sourcebar #sourceStatus{margin-left:0}}
+
+.session-settings{margin-bottom:14px}.session-settings>summary{cursor:pointer;padding:10px 14px;font-weight:600}.session-settings .body{border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="header"><div><div class="row"><a href="/" target="_blank" rel="noopener">Start dialogue in chat ↗</a></div><h1>Formal dialogue inspector</h1></div><div class="tools"><label class="file">Open trace JSON<input type="file" id="file" accept=".json,application/json"></label><button id="download" disabled>Download trace</button></div></header>
+<main class="workspace">
+<div class="panel sourcebar"><div><label for="sessionSelect">Live dialogue</label><select id="sessionSelect"><option value="">Latest dialogue (auto)</option></select></div><button id="liveButton" class="primary">Follow live</button><span class="muted" id="sourceStatus">Read-only viewer · no moves are submitted</span></div>
+<div id="notice" class="notice"><span id="noticeText">Waiting for a live dialogue, or open a saved trace JSON.</span><span id="meta" class="mode"></span></div>
+<details id="sessionSettings" class="panel session-settings" hidden><summary>Session settings</summary><div id="settingsDetail" class="body"></div></details>
+<div id="empty" class="panel empty">Start a dialogue in the <a href="/" target="_blank" rel="noopener">chat</a> or <a href="/workspace">combined workspace</a>. This viewer follows the latest session or displays a saved trace.</div>
+<div id="workspace" class="grid" hidden>
+<aside class="panel"><div class="panelHead row spread"><h2>Move sequence</h2><span id="moveCount" class="muted"></span></div><div class="timeline" id="timeline" aria-label="Formal moves"></div></aside>
+<div class="right">
+<section class="panel"><div class="panelHead row spread"><div><h2 id="graphTitle">EUM</h2><span id="graphSummary" class="muted"></span></div><span id="profile" class="badge"></span></div>
+<div class="controls"><button id="prev" aria-label="Previous move">←</button><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Select formal state"><button id="next" aria-label="Next move">→</button><button id="latest">Latest</button><span id="stepLabel" class="muted"></span><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit" aria-label="Reset zoom">Fit</button></div>
+<div class="legend" id="legend"></div>
+<div class="graphWrap" id="graphWrap"><svg id="graph" role="img" aria-label="Active EUM arguments and directed attack and support relations"></svg></div>
+<div class="selected-node" id="nodeDetail">Select an argument to inspect its exact scores and incident relations.</div>
+</section>
+<div class="detailGrid">
+<section class="panel"><div class="panelHead"><h2>Formal move</h2><span class="muted">Canonical components and original user input</span></div><div class="body" id="moveDetail"></div></section>
+<section class="panel"><div class="panelHead"><h2>State change</h2><span class="muted">Observations, computed evidence and strategy</span></div><div class="body" id="stateDetail"></div></section>
+</div>
+<section class="panel"><div class="panelHead row spread"><h2>Active arguments and strengths</h2><span class="muted">τ = base score · σ = final strength · Δσ = change from previous state</span></div><div class="tableWrap"><table><thead><tr><th>Argument</th><th>Type</th><th>τ</th><th>σ</th><th>Δσ</th></tr></thead><tbody id="args"></tbody></table></div></section>
+<section class="panel"><div class="panelHead"><h2>Directed relations</h2><span class="muted">Every active edge in the selected induced QBAF</span></div><div class="tableWrap"><table><thead><tr><th>Source</th><th>Relation</th><th>Target</th><th>Dependency</th></tr></thead><tbody id="relations"></tbody></table></div></section>
+</div></div></main>
+<script src="/trace-view.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const preselected=new URLSearchParams(location.search).get('session')||'';
+let live=true,record=null,selected=0,follow=true,polling=false;
+let chosenSession=preselected,loadedSession=null,sourceEpoch=0,knownSessions=[];
+function recordedView(r){const m=r?.replay_manifest,v=r?.scenario_view;return m&&v&&v.id===m.scenario&&v.version===(m.scenario_version??1)?v:null;}
+function scenarioCaption(r){const m=r?.replay_manifest;if(typeof m?.scenario!=='string')return 'Legacy trace';return (recordedView(r)?.label||({'synthetic_machine':'Machine-inspection prediction','iris_classification':'Iris species classification'})[m.scenario]||m.scenario)+' (v'+(m.scenario_version??1)+')';}
+const topicName=c=>{const labels=recordedView(record)?.topic_labels;return labels&&Object.hasOwn(labels,c)&&typeof labels[c]==='string'?labels[c]:(({attribution:'Feature attribution',counterfactual:'Model counterfactual'})[c]||c);};
+const traceView = createTraceView({workspace: false, topicName, select, getRecord: () => record});
+const {el, kv, palette, num} = traceView;
+function notice(text,mode=''){$('noticeText').textContent=text;$('notice').className='notice '+mode;}
+function validate(r){if(!r||!Array.isArray(r.turns)||!r.initial||!r.global||!Array.isArray(r.global.obs)||!r.outcome||r.turns.some((t,i)=>t.t!==i+1||!t.move))throw Error('Not a supported formal trace JSON.');for(const s of [r.initial,...r.turns])if(!Array.isArray(s.active)||!Array.isArray(s.attacks)||!Array.isArray(s.supports)||!s.base||!s.strengths)throw Error('Trace is missing a formal state.');}
+function renderSessionSettings(r){
+  const m=r.replay_manifest||{},natural=String(r.interface_policy||'').startsWith('natural_conversation_');
+  const strategies={full:'EUM and quality-guided',eum:'EUM-guided',quality:'Quality-guided',fixed:'Fixed presentation preferences',manuscript:'Manuscript completeness criterion',completeness:'Manuscript completeness criterion'};
+  const observations={pen_nep:'Eight-dependency EUM (PEN + NEP)',minimal:'Six-dependency ablation',pen:'PEN-only ablation',nep:'NEP-only ablation'};
+  const extraction={recorded_natural:'Natural-language feedback extraction',recorded_llm:'Rubric-constrained LLM extraction',rubric:'Deterministic rubric'};
+  const api=natural||m.natural_language_enabled===true?'Enabled':m.natural_language_enabled===false?'Disabled':'Not recorded';
+  const view=$('settingsDetail');view.replaceChildren();
+  kv(view,[['Dialogue mode',natural?'Natural conversation':r.interface_policy?'Controlled dialogue':'Not recorded'],
+           ['Strategy',strategies[r.condition]||r.condition||'Not recorded'],
+           ['Observation model',observations[r.observation_model]||r.observation_model||'Not recorded'],
+           ['OpenAI interpretation',api],['Observation extraction',extraction[m.observation_extraction]||m.observation_extraction||'Not recorded'],
+           ['Semantics',r.semantics||'Not recorded']]);
+  $('sessionSettings').hidden=false;
+}
+function load(r,source){
+  validate(r);const same=record&&JSON.stringify(record)===JSON.stringify(r);
+  $('meta').textContent=source+' · '+scenarioCaption(r)+' · '+r.outcome.status.replaceAll('_',' ');
+  if(same)return;
+  record=r;renderSessionSettings(r);selected=follow?r.turns.length:Math.min(selected,r.turns.length);
+  $('workspace').hidden=false;$('empty').hidden=true;$('download').disabled=false;
+  notice(live?'Following recorded formal states. Select an earlier move to inspect its historical graph.':'Saved trace loaded. This view displays recorded values, not a recalculation.');
+  render();
+}
+function select(i,auto=false){selected=Math.max(0,Math.min(record.turns.length,Number(i)));follow=auto;render();}
+function render(){$('profile').textContent=record.observation_model||'Archived profile';$('profile').className='badge'+(record.observation_model==='pen_nep'?'':' warn');$('scrub').max=record.turns.length;$('scrub').value=selected;$('stepLabel').textContent=selected+' / '+record.turns.length;$('prev').disabled=selected===0;$('next').disabled=selected===record.turns.length;$('nodeDetail').textContent='Select an argument to inspect its exact scores and incident relations.';traceView.draw(selected,follow);}
+for(const p of Object.values(palette).slice(0,-1)){const l=el('span');const dot=el('i','dot');dot.style.background=p[1];dot.style.color=p[2];l.append(dot,document.createTextNode(p[0]));$('legend').append(l);}for(const [label,color,mark] of [['Support','#21805e','→'],['Attack','#b6434b','→'],['New argument','#dc9b20','●']]){const l=el('span'),i=el('i','edgeKey',mark);i.style.color=color;l.append(i,document.createTextNode(label));$('legend').append(l);}
+$('prev').onclick=()=>select(selected-1);$('next').onclick=()=>select(selected+1);$('latest').onclick=()=>select(record.turns.length,true);$('scrub').oninput=e=>select(e.target.value);
+$('file').onchange=async e=>{
+  try{const f=e.target.files[0];if(!f)return;const r=JSON.parse(await f.text());validate(r);
+    sourceEpoch++;live=false;follow=true;record=null;loadedSession=null;load(r,f.name);
+    $('sourceStatus').textContent='Saved trace · live updates paused';
+  }catch(err){notice(err.message,'fail');}finally{e.target.value='';}
+};
+$('download').onclick=()=>{const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='dialogue-'+new Date().toISOString().replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function resetSource(){
+  sourceEpoch++;live=true;follow=true;record=null;loadedSession=null;
+  $('workspace').hidden=true;$('empty').hidden=false;$('download').disabled=true;$('sessionSettings').hidden=true;
+  $('sourceStatus').textContent='Read-only viewer · no moves are submitted';
+  notice('Connecting to live dialogue…');
+  refresh();
+}
+$('liveButton').onclick=()=>resetSource();
+$('sessionSelect').onchange=e=>{chosenSession=e.target.value;resetSource();};
+function updateSessions(ids,heads={}){
+  if(JSON.stringify(ids)===JSON.stringify(knownSessions))return;
+  knownSessions=ids.slice();
+  const select=$('sessionSelect');select.replaceChildren();
+  const latest=el('option','','Latest dialogue (auto)');latest.value='';select.append(latest);
+  ids.forEach((id,i)=>{const view=heads[id]?.scenario_view;const o=el('option','','Dialogue '+(i+1)+' · '+(view?.label||id.slice(0,8)));o.value=id;select.append(o);});
+  if(chosenSession&&!ids.includes(chosenSession))chosenSession='';
+  select.value=chosenSession;
+}
+async function refresh(){
+  if(!live||polling)return;polling=true;const epoch=sourceEpoch;
+  try{
+    const index=await fetch('/inspector/sessions',{cache:'no-store'});
+    if(!index.ok)throw Error('Could not access the session list.');
+    const data=await index.json();
+    if(epoch!==sourceEpoch||!live)return;
+    const ids=data.sessions;updateSessions(ids,data.heads);
+    const sid=chosenSession||ids.at(-1);
+    if(!sid){notice('No dialogue yet. Start one in the existing chat.');return;}
+    const head=data.heads?.[sid];
+    if(loadedSession===sid&&record&&head&&record.turns.length===head.revision
+       &&record.outcome.status===head.status&&(record.grounding_records||[]).length===head.records)return;
+    const r=await fetch('/sessions/'+encodeURIComponent(sid)+'/trace',{cache:'no-store'});
+    if(!r.ok)throw Error('Live session not available.');
+    const d=await r.json();if(epoch!==sourceEpoch||!live)return;
+    if(loadedSession!==sid){loadedSession=sid;record=null;follow=true;selected=0;}
+    load(d,'Live dialogue '+(ids.indexOf(sid)+1));
+  }catch(e){if(epoch===sourceEpoch&&live)notice(e.message+' Retrying automatically.','fail');}
+  finally{polling=false;}
+}
+refresh();setInterval(refresh,2000);
+</script></body></html>

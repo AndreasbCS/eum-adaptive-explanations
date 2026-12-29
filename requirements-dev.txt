@@ -1,0 +1,8 @@
+# Install from the repository root.
+# Includes the local package with its web/demo dependencies plus analysis tools.
+-e .[demo]
+pandas>=1.5
+matplotlib>=3.7
+scipy>=1.10
+# Optional integrations: pip install -e ".[openai,shap]"
+# QBAF-Py is a separately installed optional external extension (see README).

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "defaults": {"condition": "full"},
+  "factors": {
+    "scenario": ["synthetic_machine@1", "iris_classification@2"],
+    "observation_model": ["minimal", "pen", "nep", "pen_nep"],
+    "profile": ["positive", "negative_then_positive", "persistent_negative", "alternating"]
+  },
+  "repetitions": 1
+}

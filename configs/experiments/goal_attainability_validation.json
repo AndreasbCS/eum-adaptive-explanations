@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "scenario": "iris_classification@2",
+    "condition": "full",
+    "observation_model": "pen_nep",
+    "budget": 24,
+    "max_attempts": 2
+  },
+  "factors": {
+    "profile": ["positive", "negative_then_positive", "alternating", "positive_then_negative"],
+    "threshold": ["4/5", "19/20"],
+    "weight_positive": ["3/5", "9/10"]
+  },
+  "repetitions": 1
+}

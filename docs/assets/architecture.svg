@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="752" viewBox="0 0 1160 752" role="img" aria-labelledby="title description">
+  <title id="title">Interactive explanation dialogue — component and data flow diagram</title>
+  <desc id="description">The browser exchanges JSON with the FastAPI session layer. A scenario supplies the topics, available operations and goal. The optional language layer proposes moves and reviews presentations. The engine validates transitions on dialogue D, user model M and evidence K. Observations update the EUM. The strategy reads its strengths and proposes moves. A compute move adds scoped results to K. The session can export a trace for verification in a fresh engine.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path fill="#486276" d="M0 0 L8 4 L0 8 L2 4 Z"/></marker>
+    <marker id="purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path fill="#755598" d="M0 0 L8 4 L0 8 L2 4 Z"/></marker>
+    <style>
+      text {font-family:"Open Sans",Arial,sans-serif;fill:#183347}
+      .heading {font-weight:700;font-size:23px}
+      .body {font-size:18px}
+      .path {font-family:"Liberation Mono",Consolas,monospace;font-size:16px}
+      .label {font-size:16px;font-weight:600;fill:#344e62}
+      .flow {fill:none;stroke:#486276;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}
+      .optional {stroke:#755598;stroke-dasharray:6 5;marker-end:url(#purple)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1158" height="750" rx="16" fill="#f7fafb" stroke="#dce4e8"/>
+  <text x="24" y="37" style="font-size:17px;font-weight:700;letter-spacing:1.6px;fill:#3e586c">INTERACTIVE DIALOGUE</text>
+  <path class="flow" d="M648 31h46"/><text x="707" y="37" class="label">Data flow</text>
+  <path class="flow optional" d="M813 31h46"/><text x="872" y="37" class="label">Optional language processing</text>
+  <!-- Presentation, session and replay interfaces -->
+  <g id="workspace" transform="translate(24 66)">
+    <rect width="286" height="136" rx="11" fill="#edf4fc" stroke="#90b2d1" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#245d90">web/static/</text>
+    <text class="heading" x="18" y="62">Browser workspace</text>
+    <text class="body" x="18" y="92">Chat, formal moves and</text>
+    <text class="body" x="18" y="116">EUM at the selected move</text>
+  </g>
+  <g id="session" transform="translate(422 66)">
+    <rect width="316" height="136" rx="11" fill="#edf4fc" stroke="#90b2d1" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#245d90">web/api.py</text>
+    <text class="heading" x="18" y="62">Session API</text>
+    <text class="body" x="18" y="92">FastAPI session state,</text>
+    <text class="body" x="18" y="116">options and trace export</text>
+  </g>
+  <g id="replay" transform="translate(850 66)">
+    <rect width="286" height="136" rx="11" fill="#edf4fc" stroke="#90b2d1" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#245d90">replay/</text>
+    <text class="heading" x="18" y="62">Offline replay</text>
+    <text class="body" x="18" y="92">Rebuild a fresh engine</text>
+    <text class="body" x="18" y="116">and verify recorded states</text>
+  </g>
+  <path class="flow" d="M314 134H418" marker-start="url(#arrow)"/>
+  <text class="label" text-anchor="middle" x="366" y="122">HTTP</text>
+  <text class="label" text-anchor="middle" x="366" y="159">JSON</text>
+  <path class="flow" d="M742 134H846" marker-start="url(#arrow)"/>
+  <text class="label" text-anchor="middle" x="794" y="122">Trace</text>
+  <text class="label" text-anchor="middle" x="794" y="159">Report</text>
+  <!-- Optional grounding and formal decision layer -->
+  <g id="language" transform="translate(24 304)">
+    <rect width="286" height="156" rx="11" fill="#f4effa" stroke="#ad99ca" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#704a95">language/</text>
+    <text class="heading" x="18" y="62">Language adapter</text>
+    <text class="body" x="18" y="92">Interpret utterances,</text>
+    <text class="body" x="18" y="116">extract feedback and</text>
+    <text class="body" x="18" y="140">review generated text</text>
+  </g>
+  <g id="engine" transform="translate(422 304)">
+    <rect width="316" height="156" rx="11" fill="#174d47" stroke="#174d47" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#a7ecd5">core/engine.py</text>
+    <text class="heading" x="18" y="62" style="fill:white">Formal dialogue engine</text>
+    <text class="body" x="18" y="92" style="fill:white">Check protocol and budget.</text>
+    <text class="body" x="18" y="116" style="fill:white">Update state (D, M, K).</text>
+    <text class="body" x="18" y="140" style="fill:white">Evaluate goal and properties.</text>
+  </g>
+  <g id="policy" transform="translate(850 304)">
+    <rect width="286" height="156" rx="11" fill="#e6f5f0" stroke="#7cb7a5" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#146951">strategies/ + core/</text>
+    <text class="heading" x="18" y="62">Explainer strategy</text>
+    <text class="body" x="18" y="92">Prioritise open requests,</text>
+    <text class="body" x="18" y="116">schedule assessments and</text>
+    <text class="body" x="18" y="140">rank eligible moves</text>
+  </g>
+  <path class="flow optional" d="M480 206V252H167V300" marker-start="url(#purple)"/>
+  <text class="label" text-anchor="middle" x="318" y="241" style="fill:#704a95">Text and interpretation</text>
+  <path class="flow" d="M580 206V300" marker-start="url(#arrow)"/>
+  <text class="label" text-anchor="middle" x="642" y="242">User move</text>
+  <text class="label" text-anchor="middle" x="642" y="268">New state</text>
+  <path class="flow optional" d="M314 382H418" marker-start="url(#purple)"/>
+  <text class="label" text-anchor="middle" x="366" y="369" style="fill:#704a95">Evidence</text>
+  <text class="label" text-anchor="middle" x="366" y="407" style="fill:#704a95">Proposals</text>
+  <path class="flow" d="M742 365H846"/>
+  <text class="label" text-anchor="middle" x="794" y="352">State</text>
+  <path class="flow" d="M846 409H742"/>
+  <text class="label" text-anchor="middle" x="794" y="434">XA move</text>
+  <!-- Configuration, scoped evidence and argument strengths -->
+  <g id="scenario" transform="translate(24 574)">
+    <rect width="286" height="152" rx="11" fill="#fff" stroke="#b7c8d3" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#496679">scenarios/</text>
+    <text class="heading" x="18" y="62">Scenario definition</text>
+    <text class="body" x="18" y="92">Topics, operation mapping,</text>
+    <text class="body" x="18" y="116">observation rubric and</text>
+    <text class="body" x="18" y="140">explanation goal</text>
+  </g>
+  <g id="operations" transform="translate(422 574)">
+    <rect width="316" height="152" rx="11" fill="#fff" stroke="#b7c8d3" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#496679">xai/</text>
+    <text class="heading" x="18" y="62">XAI operations</text>
+    <text class="body" x="18" y="92">Model metadata, feature</text>
+    <text class="body" x="18" y="116">attributions and</text>
+    <text class="body" x="18" y="140">counterfactual results</text>
+  </g>
+  <g id="eum" transform="translate(850 574)">
+    <rect width="286" height="152" rx="11" fill="#e6f5f0" stroke="#7cb7a5" stroke-width="1.6"/>
+    <text class="path" x="18" y="29" style="fill:#146951">core/eum.py</text>
+    <text class="heading" x="18" y="62">User model (EUM)</text>
+    <text class="body" x="18" y="92">Activate observations and</text>
+    <text class="body" x="18" y="116">evaluate the induced QBAF</text>
+    <text class="body" x="18" y="140">using DF-QuAD</text>
+  </g>
+  <path class="flow" d="M167 570V517H462V464"/>
+  <text class="label" text-anchor="middle" x="311" y="504">Engine configuration</text>
+  <path class="flow" d="M314 650H418"/>
+  <text class="label" text-anchor="middle" x="366" y="637">Operation</text>
+  <text class="label" text-anchor="middle" x="366" y="675">registry</text>
+  <path class="flow" d="M578 464V570" marker-start="url(#arrow)"/>
+  <text class="label" text-anchor="middle" x="519" y="508">COMPUTE</text>
+  <text class="label" text-anchor="middle" x="519" y="534">Results</text>
+  <path class="flow" d="M692 464V517H895V570"/>
+  <text class="label" text-anchor="middle" x="793" y="504">Observations</text>
+  <path class="flow" d="M1044 570V464"/>
+  <text class="label" text-anchor="middle" x="982" y="506">Argument</text>
+  <text class="label" text-anchor="middle" x="982" y="531">strengths</text>
+</svg>

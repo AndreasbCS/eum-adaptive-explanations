@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "max_topics": 100,
+  "threshold_start_percent": 50,
+  "threshold_end_percent": 95,
+  "threshold_step_percent": 1,
+  "positive_weight_start_percent": 20,
+  "positive_weight_end_percent": 100,
+  "positive_weight_step_percent": 2,
+  "probability_denominator": 40,
+  "replicates": 2000,
+  "stochastic_topics": 5,
+  "stochastic_bank": 3
+}

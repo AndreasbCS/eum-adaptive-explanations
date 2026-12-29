@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "topic_counts": [1, 2, 5, 10, 20, 50, 100],
+  "horizons": [1, 4, 10, 25, 50, 100],
+  "fixed_topic_count": 2,
+  "fixed_horizon": 10,
+  "distribution_topics": 5,
+  "distribution_horizon": 25,
+  "distribution_events": 20,
+  "profiles": ["minimal", "pen", "nep", "pen_nep"],
+  "priors": {"K": "2/5", "U": "1/5", "N": "1/2"},
+  "weights": {"request": "4/5", "positive": "3/5", "negative": "3/5", "demonstrate": "3/5"},
+  "weight_levels": ["0", "1/5", "2/5", "3/5", "4/5", "1"],
+  "threshold": "4/5"
+}

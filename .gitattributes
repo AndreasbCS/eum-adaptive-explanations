@@ -1,0 +1,3 @@
+# Keep checked-in source bytes stable across Linux/Windows checkouts.
+# Reproducible replay and experiment provenance include source hashes.
+* text=auto eol=lf

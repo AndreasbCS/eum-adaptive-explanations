@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive explanation dialogue</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#60717b;--edge:#dce4e5;--paper:#f6f8f7;--accent:#245d51;--soft:#e6efeb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;margin:0 auto;padding:24px 24px 40px}header{border-bottom:1px solid var(--edge);padding-bottom:18px;margin-bottom:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}h1{font-size:23px;line-height:1.2;margin:0 0 6px}p{margin:5px 0 11px}.muted{color:var(--muted);font-size:13px}.setup,.composer{background:white;border:1px solid var(--edge);padding:17px;border-radius:14px;margin:16px 0}.case{border:1px solid var(--edge);background:#fff;border-radius:12px;padding:13px 15px;margin-bottom:16px;display:flex;gap:12px;align-items:center}.case-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--soft);color:var(--accent);font-weight:bold;font-size:19px}.case p{margin:0}.case strong{font-size:14px}label{display:block;font-weight:600;margin:8px 0}label.check{font-weight:400;font-size:13px;display:flex;align-items:flex-start;gap:8px;color:var(--muted)}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none}select,textarea,button{font:inherit}select,textarea{width:100%;border:1px solid var(--edge);padding:11px 12px;border-radius:9px;background:white;color:var(--ink)}textarea{resize:vertical;min-height:84px;max-height:180px;line-height:1.4}button{border:1px solid var(--edge);background:white;color:var(--ink);padding:10px 14px;border-radius:9px;cursor:pointer;text-align:left}button:hover,button:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--accent);outline:2px solid #c8dcd4}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled,textarea:disabled{opacity:.55;cursor:default}.message-row{display:flex;align-items:flex-start;margin:15px 0;gap:10px}.message-row.user{justify-content:flex-end}.avatar{display:grid;place-items:center;height:32px;width:32px;flex:none;border-radius:9px;background:var(--soft);color:var(--accent);font-size:14px;font-weight:700;margin-top:3px}.message{max-width:82%;padding:12px 15px;background:white;border:1px solid var(--edge);border-radius:4px 14px 14px 14px;overflow-wrap:anywhere;white-space:pre-wrap}.user .message{background:var(--soft);border-color:#d6e5dd;border-radius:14px 4px 14px 14px}.role{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}.canonical{font-size:12px;color:var(--muted);padding-top:7px;white-space:normal}.event{font-size:13px;color:var(--muted);margin:10px 0;text-align:center}.check-message{border-left:3px solid var(--accent)}.options{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.options button{font-size:13px;padding:8px 11px;text-align:left;border-radius:9px}.options button.suggested{background:var(--soft);border-color:var(--accent);outline:2px solid #c8dcd4}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}.error{color:#9e332b;font-size:14px;margin:8px 0;white-space:pre-wrap}.status{font-size:13px;font-weight:600;color:var(--accent)}.hint{color:var(--muted);font-size:13px;margin:8px 0}.busy{color:var(--accent);font-size:14px;margin:6px 0}.footer{border-top:1px solid var(--edge);padding-top:13px;margin-top:16px;font-size:13px}.footer button{padding:7px 10px;font-size:13px}.welcome{margin:28px auto;text-align:center;color:var(--muted);max-width:480px}.welcome strong{display:block;font-size:20px;color:var(--ink);margin-bottom:8px}.status-note{padding:12px 15px;border:1px solid var(--edge);background:#fff;border-radius:10px}.text-actions{margin-top:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}.text-actions label{margin:0}.text-actions button{min-width:76px;text-align:center}.option-heading{margin-top:14px;margin-bottom:0;font-size:13px;font-weight:600;color:var(--muted)}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:600px){main{padding:16px 12px}.message{max-width:89%}header{flex-direction:column}.composer{padding:12px}.case{padding:10px}.message-row{gap:7px}}
+
+/* Shared session setup layout. */
+.advanced-settings{margin:12px 0 14px;border:1px solid var(--edge);border-radius:8px;background:#fafcfb}
+.advanced-settings>summary{cursor:pointer;font-size:13px;font-weight:600;padding:10px 12px;color:var(--ink)}
+.advanced-settings>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.advanced-body{padding:0 12px 10px;border-top:1px solid var(--edge)}
+.advanced-body label.check{margin:10px 0 5px}
+#setup #start{width:100%;text-align:center;margin-top:3px}
+#setup .hint{font-size:12px;line-height:1.45}
+</style>
+</head>
+<body><main>
+<header><div><h1>Adaptive explanation dialogue</h1><p class="muted">Research demonstrator · Verified formal dialogue engine</p></div><div id="sessionMeta" hidden><span id="status" class="status"></span><div id="budget" class="muted"></div></div></header>
+<div class="case"><div class="case-icon" aria-hidden="true">↗</div><div><strong id="caseTitle">Machine-inspection prediction</strong><p id="caseDescription">The model flags a case with high temperature and high vibration. Ask why, or explore how an input change affects the prediction.</p></div></div>
+<section id="setup" class="setup">
+<div id="scenarioSetting" hidden><label for="scenario">Scenario</label><select id="scenario" disabled></select></div>
+<label for="dialogueMode">Dialogue mode</label><select id="dialogueMode" disabled><option id="naturalModeOption" value="natural">Natural conversation (OpenAI)</option><option value="controlled">Controlled dialogue</option></select>
+<p id="apiDisclosure" class="hint" hidden>Starting natural conversation sends your messages, relevant dialogue context and computed evidence to OpenAI for interpretation, feedback extraction and response generation.</p>
+<p id="apiUnavailable" class="hint" hidden></p>
+<details id="advancedSettings" class="advanced-settings"><summary>Advanced settings</summary><div class="advanced-body">
+<label for="condition">Strategy</label><select id="condition"><option value="full">EUM and quality-guided</option><option value="eum">EUM-guided</option><option value="quality">Quality-guided</option><option value="fixed">Fixed presentation preferences</option><option value="manuscript">Manuscript completeness criterion</option></select>
+<label for="observationModel">Observation model</label><select id="observationModel"><option value="pen_nep">Eight-dependency EUM (PEN + NEP)</option><option value="minimal">Six-dependency ablation</option><option value="pen">PEN-only ablation</option><option value="nep">NEP-only ablation</option></select>
+<div id="apiSetting" hidden><label class="check"><input id="llm" type="checkbox"> Enable OpenAI interpretation of natural-language messages (sends entered text and selected dialogue context to the API).</label><label class="check"><input id="llmObs" type="checkbox" disabled> Enable rubric-constrained LLM observation extraction.</label></div>
+</div></details>
+<button id="start" class="primary" disabled>Start dialogue</button>
+</section>
+<section id="dialogue" hidden>
+<div id="welcome" class="welcome"><strong>What would you like to understand?</strong>Use a natural-language message or select an explanation topic.</div>
+<div id="messages" aria-live="polite"></div>
+<p id="busy" class="busy" role="status" hidden>Preparing a response…</p>
+<p id="statusNote" class="status-note" hidden></p>
+<section id="composer" class="composer">
+<div id="textEntry" hidden><label for="raw">Your message</label><textarea id="raw" placeholder="Ask a question or answer the explainer…" maxlength="2000"></textarea>
+<div class="text-actions"><label class="check"><input id="review" type="checkbox"> Review interpretation before sending</label><button id="send" class="primary">Send</button></div><p id="proposal" class="hint" role="status"></p></div>
+<p class="option-heading" id="optionHeading">Choose a response</p><div id="options" class="options"></div><p id="guidance" class="hint"></p>
+</section>
+<div class="row footer"><button id="abort">End session</button><button id="restart">New session</button><a id="trace" target="_blank" rel="noopener">View formal trace</a></div>
+</section>
+<p id="error" class="error" role="alert" hidden></p>
+</main>
+<script src="/session-setup.js"></script>
+<script src="/chat-view.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let sid=null,rev=0,st=null,inFlight=false,suggestedIndex=-1;
+const {statusText, setCase, error, request, element, appendMessage} =
+  createChatView({workspace: false, isBusy: () => inFlight, setBusy});
+const dialogueSetup=createDialogueSetup(setCase);
+function setBusy(on){inFlight=on;$('busy').hidden=!on;for(const b of document.querySelectorAll('button'))b.disabled=on;$('raw').disabled=on;dialogueSetup.setBusy(on);if(!on&&st)$('abort').disabled=st.status!=='running';}
+function clearSuggestion(){suggestedIndex=-1;$('proposal').textContent='';for(const b of $('options').children)b.classList.remove('suggested');}
+function show(s){st=s;if(s.scenario_view)setCase(s.scenario_view.label,s.scenario_view.description);rev=s.revision;suggestedIndex=-1;$('setup').hidden=true;$('dialogue').hidden=false;$('sessionMeta').hidden=false;$('status').textContent=statusText[s.status]||s.status;$('budget').textContent=`Formal moves: ${s.formal_moves} / ${s.budget} · ${({pen_nep:"EUM (PEN + NEP)",minimal:"Six-dependency ablation",pen:"PEN-only ablation",nep:"NEP-only ablation"})[s.observation_model]}${s.natural_conversation?" · Natural conversation":""}`;$('welcome').hidden=s.messages.length!==0;$('messages').replaceChildren();
+  for(const m of s.messages){appendMessage(m);}
+  $('options').replaceChildren();$('proposal').textContent='';$('composer').hidden=s.status!=='running';$('textEntry').hidden=!s.openai;$('optionHeading').textContent=s.openai?'Or select a response':'Select a response';$('guidance').textContent=s.guidance||'';$('abort').disabled=s.status!=='running';$('statusNote').hidden=s.status==='running';$('statusNote').textContent=s.status==='success'?'The dialogue goal and required verification properties were satisfied.':statusText[s.status]||s.status;
+  for(const o of s.options){const b=element('button','',o.label);b.dataset.index=o.index;b.onclick=async()=>{try{const next=await request(`/sessions/${sid}/turn`,{revision:rev,index:o.index,confirm:suggestedIndex===o.index});$('raw').value='';show(next);}catch(e){error(e);}};$('options').append(b);} $('trace').href=`/sessions/${sid}/trace`;
+  if(s.messages.length)requestAnimationFrame(()=>$('messages').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'}));
+}
+$('start').onclick=async()=>{try{const s=await request('/sessions',dialogueSetup.payload());sid=s.session_id;$('raw').value='';show(s);}catch(e){error(e);}};
+async function send(){if(inFlight)return;const raw=$('raw').value.trim();if(!raw){error(Error('Enter a message first.'));return;}clearSuggestion();try{if($('review').checked){const p=await request(`/sessions/${sid}/interpret`,{revision:rev,text:raw});if(p.routing_exchange){$('raw').value='';show(p.state);return;}suggestedIndex=p.index;$('proposal').textContent=p.index<0?'I could not ground this message in a supported move. Rephrase it or use an option.':'Suggested interpretation: '+st.options[p.index].label+'. Click the highlighted response to confirm.';for(const b of $('options').children)b.classList.toggle('suggested',Number(b.dataset.index)===p.index);}else{const response=await request(`/sessions/${sid}/message`,{revision:rev,text:raw});if(response.accepted||response.routing_exchange){$('raw').value='';show(response.state);}else{ $('welcome').hidden=true;appendMessage({agent:'ua',formal:false,text:raw});appendMessage({agent:'interface',formal:false,text:response.reply});$('messages').lastElementChild?.scrollIntoView({block:'nearest',behavior:'smooth'});}}}catch(e){error(e);}}
+$('send').onclick=send;$('raw').addEventListener('input',clearSuggestion);$('review').addEventListener('change',clearSuggestion);$('raw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('abort').onclick=async()=>{try{show(await request(`/sessions/${sid}/abort`,{}));}catch(e){error(e);}};
+$('restart').onclick=async()=>{try{if(st?.status==='running')await request(`/sessions/${sid}/abort`,{});sid=null;st=null;rev=0;$('setup').hidden=false;$('dialogue').hidden=true;$('sessionMeta').hidden=true;$('error').hidden=true;dialogueSetup.preview();}catch(e){error(e);}};
+request('/config').then(c=>dialogueSetup.configure(c)).catch(error);
+</script></body></html>

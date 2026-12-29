@@ -1,0 +1,408 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Adaptive explanation dialogue — Workspace</title><style>
+:root{color-scheme:light;--bg:#f4f6f7;--paper:#fff;--ink:#172a38;--muted:#60717b;--edge:#dce4e5;--accent:#245d51;--soft:#e6efeb;--line:#dce4e5;--red:#b6434b;--green:#21805e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1800px;margin:0 auto;padding:16px 20px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 15px}h1,h2,h3,p{margin:0}h1{font-size:23px;font-weight:650;letter-spacing:-.4px}h2{font-size:15px;font-weight:650}h3{font-size:12px;font-weight:650}.muted{color:var(--muted);font-size:12px}.status{color:var(--accent);font-weight:650;font-size:13px}#sessionMeta{text-align:right}#budget{margin-top:3px}
+.archive-notice{padding:9px 13px;border-bottom:1px solid var(--edge);background:#fff8e6;color:#765524;font-size:12px;overflow-wrap:anywhere}.menuDivider{width:100%;margin:3px 0;border:0;border-top:1px solid var(--edge)}.workspace-grid{display:grid;grid-template-columns:minmax(330px,1.05fr) minmax(205px,.55fr) minmax(430px,1.65fr);gap:12px;align-items:start}.panel{background:var(--paper);border:1px solid var(--edge);border-radius:11px;min-width:0;overflow:hidden}.panelHead{padding:12px 14px;border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:49px}.panelHead h2{white-space:nowrap}.chat-panel,.trace-panel{height:calc(100vh - 100px);min-height:540px;display:flex;flex-direction:column}.graph-panel{max-height:calc(100vh - 100px);overflow:auto;min-height:540px}
+button,input,textarea,select{font:inherit}button,.menu summary,.file{cursor:pointer;background:white;border:1px solid var(--edge);border-radius:7px;padding:8px 11px;color:var(--ink);font-weight:550;text-align:left}button:hover,.menu summary:hover{border-color:var(--accent);background:#f2f8f6}button:disabled,textarea:disabled{opacity:.55;cursor:default}button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7bb49f;outline-offset:2px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}a{color:var(--accent);font-weight:550;text-decoration:none}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.menu{position:relative;flex:none}.menu summary{list-style:none;padding:5px 9px;font-size:13px}.menu summary::-webkit-details-marker{display:none}.menu-content{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--edge);box-shadow:0 6px 22px #172a381c;border-radius:8px;padding:6px;min-width:155px;display:grid;gap:3px}.menu-content button,.menu-content a{display:block;width:100%;padding:8px 9px;border:0;border-radius:5px;text-align:left;font-size:13px;white-space:nowrap}.menu-content button:hover,.menu-content a:hover{background:#e8f2ed}.graph-panel .panelHead{position:relative;z-index:3;overflow:visible}
+.case{border-bottom:1px solid var(--edge);background:#f7faf8;margin:0;padding:11px 14px;display:flex;gap:10px;align-items:center}.case-icon{width:33px;height:33px;display:grid;place-items:center;flex:none;border-radius:8px;background:var(--soft);color:var(--accent);font-weight:bold;font-size:18px}.case strong{font-size:13px}.case p{font-size:12px;margin:4px 0 0;color:#435762}.setup{padding:15px;overflow:auto}label{display:block;font-weight:600;margin:8px 0}label.check{font-weight:400;font-size:12px;display:flex;align-items:flex-start;gap:7px;color:var(--muted);line-height:1.45}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;flex:none;margin-top:2px}select,textarea{width:100%;border:1px solid var(--edge);padding:9px 10px;border-radius:7px;background:white;color:var(--ink)}textarea{resize:vertical;min-height:70px;max-height:145px;line-height:1.4}.setup #start{margin-top:14px;width:100%;text-align:center}.hint{color:var(--muted);font-size:12px;margin:6px 0}.busy{color:var(--accent);font-size:12px;margin:5px 12px}.error{color:#9e332b;font-size:12px;margin:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#dialogue{display:flex;flex:1;flex-direction:column;min-height:0}#messages{overflow:auto;flex:1;min-height:70px;padding:7px 12px 10px;overscroll-behavior:contain}.welcome{text-align:center;padding:24px 12px 8px;color:var(--muted);font-size:13px}.welcome strong{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}.message-row{display:flex;align-items:flex-start;margin:11px 0;gap:7px}.message-row.user{justify-content:flex-end}.avatar{display:grid;place-items:center;height:26px;width:26px;flex:none;border-radius:7px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:700;margin-top:2px}.message{max-width:90%;padding:9px 11px;background:white;border:1px solid var(--edge);border-radius:4px 10px 10px 10px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}.user .message{background:var(--soft);border-color:#d6e5dd;border-radius:10px 4px 10px 10px}.role{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}.canonical{font-size:11px;color:var(--muted);padding-top:5px;white-space:normal}.check-message{border-left:3px solid var(--accent)}.status-note{margin:8px 12px;padding:10px;border:1px solid var(--edge);background:#f7faf8;border-radius:7px;font-size:12px}.composer{border-top:1px solid var(--edge);padding:10px 13px 12px;background:white;max-height:50vh;overflow:auto;flex:none}.composer label[for=raw]{margin:0 0 5px}.text-actions{margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.text-actions label{margin:0}.text-actions button{min-width:59px;text-align:center}.option-heading{margin-top:9px;font-size:12px;font-weight:600;color:var(--muted)}.options{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.options button{font-size:12px;padding:6px 9px;white-space:normal}.options button.suggested{background:var(--soft);border-color:var(--accent);outline:2px solid #c8dcd4}
+.timeline{overflow:auto;flex:1;min-height:0;padding:7px;overscroll-behavior:contain}.step{width:100%;display:grid;grid-template-columns:27px minmax(0,1fr);gap:8px;white-space:normal;margin:3px 0;padding:8px 6px;border:1px solid transparent;border-radius:7px;font-weight:400}.step:hover{background:#f4f8f6}.step.selected{border-color:#88b4a5;background:#e8f3ee;box-shadow:inset 3px 0 #29755e}.step .num{font:600 11px/23px ui-monospace,monospace;text-align:center;border-radius:5px;background:#e8eef0;height:23px;color:#425865}.step.selected .num{background:#245d51;color:white}.step strong{font-size:11px}.step .preview{font-size:12px;color:#435762;margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tag{text-transform:uppercase;letter-spacing:.025em;font-weight:700}.ua{color:#7650a4}.xa{color:#216f80}.empty{padding:24px 13px;text-align:center;color:var(--muted);font-size:13px}
+.graph-head{align-items:flex-start;flex-wrap:wrap}.graph-head h2{white-space:normal}.graph-head .muted{margin-top:3px}.graphWrap{overflow:auto;min-height:190px;background:#f8fafb;padding:10px;overscroll-behavior:contain}.graphWrap svg{display:block;max-width:none}.legend{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap;padding:6px 13px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--edge)}.legend .support{color:var(--green);font-weight:700}.legend .attack{color:var(--red);font-weight:700}.selected-node{padding:8px 13px;border-top:1px solid var(--edge);font-size:12px;overflow-wrap:anywhere}.subsection{border-top:1px solid var(--edge);padding:12px 13px;overflow-wrap:anywhere}.subsection h3{margin-bottom:8px;font-size:13px}.kv{display:grid;grid-template-columns:97px minmax(0,1fr);gap:6px 9px;font-size:12px;margin:0}.kv dt{color:var(--muted)}.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.block{padding:9px 0 0;margin-top:10px;border-top:1px solid var(--edge)}.block h3{margin-bottom:5px}.utterance{border-left:3px solid #7db2a4;padding:7px 9px;background:#f2f8f5;white-space:pre-wrap}.mono{font:11px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.tableWrap{overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:6px 7px;border-bottom:1px solid #e8edef;vertical-align:top}th{color:var(--muted);font-weight:650}td.score{font-variant-numeric:tabular-nums;white-space:nowrap}tr.new{background:#f0faf4}ul{margin:5px 0;padding-left:17px}li{margin:3px 0}details:not(.menu)>summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--accent)}details:not(.menu){margin-top:4px}pre{font:11px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f8;padding:8px;border-radius:6px}.detailed-state{padding-top:10px}
+[hidden]{display:none!important}
+@media(min-width:1550px){.workspace-grid{grid-template-columns:minmax(380px,1fr) minmax(245px,.55fr) minmax(650px,1.65fr)}}
+@media(max-width:1150px){.workspace-grid{grid-template-columns:minmax(325px,.95fr) minmax(0,1.3fr);grid-template-areas:"chat trace" "chat graph"}.chat-panel{grid-area:chat;position:sticky;top:12px}.trace-panel{grid-area:trace;height:190px;min-height:190px}.timeline{display:flex;gap:6px}.step{min-width:164px;max-width:210px;height:110px}.graph-panel{grid-area:graph;max-height:none;min-height:440px}.graphWrap{max-height:500px}}
+@media(max-width:730px){main{padding:11px}header{align-items:flex-start;flex-direction:column;gap:5px}h1{font-size:19px}#sessionMeta{text-align:left}.workspace-grid{display:flex;flex-direction:column;gap:10px}.panel{width:100%}.chat-panel{position:static;height:75vh;min-height:480px}.trace-panel{height:170px;min-height:170px}.graph-panel{max-height:none}.composer{max-height:38vh}}
+/* Chat column only: fixed shell, independently scrolling transcript, pinned composer. */
+.chat-panel{height:calc(100vh - 100px);height:calc(100dvh - 100px);min-height:0;overflow:hidden}
+.chat-panel>.panelHead,.chat-panel>.case{flex:0 0 auto}
+.chat-panel #dialogue{flex:1 1 0;min-height:0;overflow:hidden}
+.chat-panel #messages{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:18px 15px 20px;scrollbar-gutter:stable;overscroll-behavior:contain}
+.chat-panel .welcome,.chat-panel .busy,.chat-panel .status-note{flex:none}
+.chat-panel .message-row{margin:0 0 20px;gap:8px}
+.chat-panel .message{flex:1;min-width:0;max-width:100%;padding:0 2px;background:transparent;border:0;border-radius:0;font-size:14px;line-height:1.55}
+.chat-panel .user .message{flex:0 1 auto;max-width:88%;padding:10px 14px;background:#e6efeb;border:0;border-radius:17px 17px 4px 17px}
+.chat-panel .avatar{width:24px;height:24px;border-radius:50%;font-size:11px}
+.chat-panel .check-message{background:transparent;border:0}
+.chat-panel .role{font-weight:550;font-size:11px;margin-bottom:5px}
+.chat-panel .canonical{font-size:11px}
+/* A slimmer header leaves more height for the existing three columns. */
+main{padding-top:8px;padding-bottom:12px}
+header{gap:10px;padding:0 2px 8px;min-height:32px}
+h1{font-size:17px;line-height:1.3;letter-spacing:-.15px}
+#sessionMeta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 10px}
+#sessionMeta .status{font-size:12px}
+#budget{margin-top:0;font-size:11px}
+.chat-panel{height:calc(100vh - 60px);height:calc(100dvh - 60px)}
+@media(min-width:1151px){.trace-panel{height:calc(100vh - 60px);height:calc(100dvh - 60px)}.graph-panel{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}}
+/* Chat composer: one compact dropdown row and one compact input row. */
+.chat-panel .composer{flex:0 0 auto;max-height:49%;overflow:auto;background:white;border-top:1px solid var(--edge);padding:7px 10px 8px}
+.response-line,.compose-line{display:flex;align-items:center;gap:6px;min-width:0}
+.response-line{margin-bottom:5px}
+.response-line:last-child{margin-bottom:0}
+.chat-panel #options{flex:1;min-width:0;width:0;height:32px;padding:5px 8px;font-size:12px}
+.chat-panel #options.suggested{background:#edf6f1;border-color:#76a992}
+.chat-panel #useOption{min-width:64px;flex:none;height:32px;padding:5px 10px;text-align:center;font-size:12px}
+.chat-panel #useOption.confirm{background:var(--accent);border-color:var(--accent);color:white}
+.chat-panel #textEntry{padding:0;border:0;background:transparent}
+.chat-panel .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chat-panel .compose-line{align-items:flex-end}
+.chat-panel #raw{flex:1;min-width:0;width:0;height:34px;min-height:34px;max-height:96px;resize:none;overflow-y:auto;padding:7px 9px;border:1px solid var(--edge);border-radius:11px;font-size:13px;line-height:18px}
+.chat-panel #raw:focus-visible{outline:2px solid #7bb49f;outline-offset:1px}
+.chat-panel #send{height:34px;min-width:54px;padding:6px 12px;text-align:center;border-radius:11px;font-size:13px}
+.chat-panel .review-line{margin:4px 1px 0;font-size:11px;gap:5px;align-items:center;line-height:1.3}
+.chat-panel .review-line input{margin:0;width:13px;height:13px}
+.chat-panel #proposal{margin:5px 1px 0;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.chat-panel #proposal:empty{display:none}
+@media(max-width:730px){header{gap:3px;min-height:0}#sessionMeta{justify-content:flex-start}.chat-panel{height:78vh;height:78dvh;min-height:380px}.chat-panel .composer{max-height:52%}}
+
+/* Shared session setup layout. */
+.advanced-settings{margin:12px 0 14px;border:1px solid var(--edge);border-radius:8px;background:#fafcfb}
+.advanced-settings>summary{cursor:pointer;font-size:13px;font-weight:600;padding:10px 12px;color:var(--ink)}
+.advanced-settings>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.advanced-body{padding:0 12px 10px;border-top:1px solid var(--edge)}
+.advanced-body label.check{margin:10px 0 5px}
+#setup #start{width:100%;text-align:center;margin-top:3px}
+#setup .hint{font-size:12px;line-height:1.45}
+</style></head>
+<body><main>
+<header><div><h1>Adaptive explanation dialogue</h1></div><div id="sessionMeta" hidden><span id="status" class="status"></span><div id="budget" class="muted"></div></div></header>
+<div class="workspace-grid">
+<section id="chatPanel" class="panel chat-panel">
+<div class="panelHead"><h2>Chat</h2><details id="sessionActions" class="menu" hidden><summary aria-label="Session actions">Session ▾</summary><div class="menu-content"><button id="restart">New session</button><button id="abort">End session</button><a id="trace" target="_blank" rel="noopener">View formal trace</a></div></details></div>
+<div class="case"><div class="case-icon" aria-hidden="true">↗</div><div><strong id="caseTitle">Machine-inspection prediction</strong><p id="caseDescription">The model flags a case with high temperature and high vibration. Ask why, or explore how an input change affects the prediction.</p></div></div>
+<section id="setup" class="setup">
+<div id="scenarioSetting" hidden><label for="scenario">Scenario</label><select id="scenario" disabled></select></div>
+<label for="dialogueMode">Dialogue mode</label><select id="dialogueMode" disabled><option id="naturalModeOption" value="natural">Natural conversation (OpenAI)</option><option value="controlled">Controlled dialogue</option></select>
+<p id="apiDisclosure" class="hint" hidden>Starting natural conversation sends your messages, relevant dialogue context and computed evidence to OpenAI for interpretation, feedback extraction and response generation.</p>
+<p id="apiUnavailable" class="hint" hidden></p>
+<details id="advancedSettings" class="advanced-settings"><summary>Advanced settings</summary><div class="advanced-body">
+<label for="condition">Strategy</label><select id="condition"><option value="full">EUM and quality-guided</option><option value="eum">EUM-guided</option><option value="quality">Quality-guided</option><option value="fixed">Fixed presentation preferences</option><option value="manuscript">Manuscript completeness criterion</option></select>
+<label for="observationModel">Observation model</label><select id="observationModel"><option value="pen_nep">Eight-dependency EUM (PEN + NEP)</option><option value="minimal">Six-dependency ablation</option><option value="pen">PEN-only ablation</option><option value="nep">NEP-only ablation</option></select>
+<div id="apiSetting" hidden><label class="check"><input id="llm" type="checkbox"> Enable OpenAI interpretation of natural-language messages (sends entered text and selected dialogue context to the API).</label><label class="check"><input id="llmObs" type="checkbox" disabled> Enable rubric-constrained LLM observation extraction.</label></div>
+</div></details>
+<button id="start" class="primary" disabled>Start dialogue</button>
+</section>
+<section id="dialogue" hidden>
+<div id="welcome" class="welcome"><strong>What would you like to understand?</strong>Use a natural-language message or select an explanation topic.</div>
+<div id="messages" aria-live="polite"></div>
+<p id="busy" class="busy" role="status" hidden>Preparing a response…</p>
+<p id="statusNote" class="status-note" hidden></p>
+<section id="composer" class="composer">
+<div class="response-line">
+<label for="options" class="sr-only">Available responses</label>
+<select id="options" aria-describedby="guidance proposal" disabled><option value="">Choose a response…</option></select>
+<button id="useOption" disabled>Choose</button>
+</div>
+<p id="guidance" class="sr-only"></p>
+<div id="textEntry" hidden>
+<label for="raw" class="sr-only">Your message</label>
+<div class="compose-line"><textarea id="raw" rows="1" placeholder="Ask a question or respond…" maxlength="2000"></textarea><button id="send" class="primary">Send</button></div>
+<label class="check review-line"><input id="review" type="checkbox"> Review interpretation before sending</label>
+<p id="proposal" class="hint" role="status"></p>
+</div>
+</section>
+
+</section>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<section class="panel trace-panel">
+<div class="panelHead"><h2>Formal dialogue</h2><span id="moveCount" class="muted">0 moves</span></div>
+<div id="archiveNotice" class="archive-notice" hidden></div><div id="traceEmpty" class="empty">Start a dialogue to inspect its moves.</div>
+<div id="timeline" class="timeline" aria-label="Formal moves" hidden></div>
+</section>
+<section class="panel graph-panel">
+<div class="panelHead graph-head"><div><h2 id="graphTitle">EUM</h2><div id="graphSummary" class="muted"></div><div id="archiveCase" class="muted" hidden></div></div><div class="row"><button id="latest" hidden>Latest state</button><details class="menu" id="graphMenu"><summary aria-label="Graph and trace options">View ▾</summary><div class="menu-content"><button id="openTrace">Open saved trace…</button><input id="traceFile" type="file" accept=".json,application/json" hidden><button id="download" disabled>Save trace as JSON</button><button id="verifyTrace" disabled>Verify trace</button><button id="returnLive" hidden>Return to live dialogue</button><hr class="menuDivider"><button id="plus" disabled>Zoom in</button><button id="minus" disabled>Zoom out</button><button id="fit" disabled>Fit width</button></div></details></div></div>
+<section id="verificationPanel" class="subsection" hidden aria-live="polite"><p id="verificationStatus" class="hint"></p><details id="verificationDetails" hidden><summary>Verification report</summary><pre id="verificationJson"></pre><button id="saveVerification">Save report as JSON</button></details></section>
+<div id="graphEmpty" class="empty">The EUM at the selected move will appear here.</div>
+<div id="graphContent" hidden>
+<div class="legend"><span><span class="support">→</span> Support</span><span><span class="attack">→</span> Attack</span><span>τ base · σ strength</span><span>● New argument</span></div>
+<div class="graphWrap" id="graphWrap"><svg id="graph" role="img" aria-label="Active EUM arguments and attack and support relations"></svg></div>
+<div class="selected-node" id="nodeDetail" hidden></div>
+<section class="subsection"><h3>Selected formal move</h3><div id="moveDetail"></div></section>
+<section class="subsection"><details><summary>Observations, evidence and strategy</summary><div id="stateDetail" class="detailed-state"></div></details></section>
+<section class="subsection"><details><summary>Argument strengths and directed relations</summary><div class="tableWrap"><table><thead><tr><th>Argument</th><th>Type</th><th>τ</th><th>σ</th><th>Δσ</th></tr></thead><tbody id="args"></tbody></table></div><div class="tableWrap"><table><thead><tr><th>Source</th><th>Relation</th><th>Target</th><th>Dependency</th></tr></thead><tbody id="relations"></tbody></table></div></details></section>
+</div>
+<div class="error" id="graphError" hidden role="alert"><span id="graphErrorText"></span> <button id="retryGraph">Retry</button></div>
+</section></div></main>
+<script src="/trace-view.js"></script>
+<script>
+const inspector=(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+let record=null,selected=0,follow=true,session=null,epoch=0,lastRevision=0,mode='live',verification=null,verifying=false,verificationToken=0,loadingTrace=false;
+function recordedScenario(r){
+  const m=r?.replay_manifest;
+  if(typeof m?.scenario!=='string')return null;
+  const version=m.scenario_version??(m.version===1?1:null);
+  return Number.isInteger(version)?{id:m.scenario,version}:null;
+}
+function recordedView(r){
+  const id=recordedScenario(r),v=r?.scenario_view;
+  return id&&v&&v.id===id.id&&v.version===id.version&&typeof v.label==='string'&&typeof v.description==='string'?v:null;
+}
+function scenarioCaption(r){
+  const id=recordedScenario(r),v=recordedView(r);
+  if(!id)return 'Legacy trace · scenario not recorded';
+  const fallback=({'synthetic_machine':'Machine-inspection prediction','iris_classification':'Iris species classification'})[id.id];
+  return (v?.label||fallback||id.id)+' (v'+id.version+')';
+}
+function scenarioFileKey(r){
+  const id=recordedScenario(r);
+  return id?id.id.replace(/[^a-zA-Z0-9_-]/g,'_')+'-v'+id.version:'legacy';
+}
+const topicName=c=>{
+  const labels=recordedView(record)?.topic_labels;
+  return labels&&Object.hasOwn(labels,c)&&typeof labels[c]==='string'?labels[c]:
+    (({attribution:'Feature attribution',counterfactual:'Model counterfactual'})[c]||c);
+};
+const traceView = createTraceView({workspace: true, topicName, select, getRecord: () => record});
+const {el, kv, palette, num} = traceView;
+function validate(r){
+  if(!r||!Array.isArray(r.turns)||!r.initial||!r.global||!Array.isArray(r.global.obs)||!Array.isArray(r.global.topics)||!r.outcome||r.turns.some((t,i)=>!t||t.t!==i+1||!t.move))
+    throw Error('Not a supported formal trace JSON.');
+  for(const s of [r.initial,...r.turns]){
+    if(!Array.isArray(s.active)||!Array.isArray(s.attacks)||!Array.isArray(s.supports)||!s.base||!s.strengths||!Array.isArray(s.evidence))
+      throw Error('Trace is missing a formal state.');
+    const active=new Set(s.active);
+    if(active.size!==s.active.length||s.active.some(id=>typeof id!=='string'||!Number.isFinite(num(s.base[id]))||!Number.isFinite(num(s.strengths[id])))||
+       [...s.attacks,...s.supports].some(e=>!Array.isArray(e)||e.length!==2||!active.has(e[0])||!active.has(e[1])))
+      throw Error('Trace has inconsistent active arguments, relations or scores.');
+  }
+}
+function select(i,auto=false){selected=Math.max(0,Math.min(record.turns.length,Number(i)));follow=auto;render();}
+
+function updateViewControls(){
+  for(const id of ['plus','minus','fit'])$(id).disabled=!record;
+  $('download').disabled=!record||loadingTrace;
+  $('returnLive').hidden=mode!=='saved';
+  $('verifyTrace').disabled=!record||verifying||loadingTrace;
+}
+function load(r){
+  validate(r);
+  if(record!==r)clearVerification();
+  record=r;selected=follow?r.turns.length:Math.min(selected,r.turns.length);
+  $('archiveCase').hidden=mode!=='saved';
+  $('archiveCase').textContent=mode==='saved'?(scenarioCaption(r)+(recordedView(r)?.description?' · '+recordedView(r).description:'')):'';
+  $('traceEmpty').hidden=true;$('timeline').hidden=false;$('graphEmpty').hidden=true;$('graphContent').hidden=false;
+  updateViewControls();render();
+}
+function render(){
+  $('latest').hidden=follow;
+  $('nodeDetail').hidden=true;
+  traceView.draw(selected, follow);
+}
+function clearView(){
+  epoch++;clearVerification();loadingTrace=false;record=null;selected=0;follow=true;traceView.resetZoom();
+  $('timeline').replaceChildren();$('timeline').hidden=true;$('traceEmpty').hidden=false;
+  $('graphContent').hidden=true;$('graphEmpty').hidden=false;
+  $('graphMenu').open=false;$('latest').hidden=true;$('graphError').hidden=true;
+  $('moveCount').textContent='0 moves';$('graphTitle').textContent='EUM';$('graphSummary').textContent='';$('archiveCase').hidden=true;$('archiveCase').textContent='';
+  updateViewControls();
+}
+function clear(){
+  session=null;lastRevision=0;
+  // A chat reset does not discard an independently loaded saved trace.
+  if(mode==='live')clearView();
+}
+function graphError(message,retry=false){
+  $('graphErrorText').textContent=message;
+  $('retryGraph').hidden=!retry;$('graphError').hidden=false;
+}
+async function sync(id,revision,followLatest=false){
+  if(!id)return;
+  if(mode==='saved'){session=id;lastRevision=revision;return;}
+  if(session!==id){clearView();session=id;}
+  // New committed moves resume the live timeline. A same-revision preview
+  // or verification does not interrupt historical inspection.
+  if(revision>lastRevision||followLatest)follow=true;
+  lastRevision=revision;
+  const token=++epoch;
+  clearVerification();loadingTrace=true;updateViewControls();
+  $('graphError').hidden=true;
+  try{
+    const r=await fetch('/sessions/'+encodeURIComponent(id)+'/trace',{cache:'no-store'});
+    if(!r.ok)throw Error('Could not read the recorded dialogue.');
+    const d=await r.json();
+    if(token!==epoch||session!==id||mode!=='live')return;
+    if(d.turns.length<revision)throw Error('Incomplete trace; please retry.');
+    if(record&&d.turns.length>record.turns.length)follow=true;
+    load(d);
+  }catch(e){if(token===epoch&&mode==='live')graphError(e.message,true);}
+  finally{if(token===epoch){loadingTrace=false;updateViewControls();}}
+}
+function clearVerification(){
+  verificationToken++;verification=null;verifying=false;
+  $('verificationPanel').hidden=true;$('verificationDetails').hidden=true;$('verificationDetails').open=false;
+  $('verificationJson').textContent='';
+}
+$('verifyTrace').onclick=async()=>{
+  if(!record||verifying||loadingTrace)return;
+  const target=record,token=++verificationToken;verification=null;verifying=true;
+  $('graphMenu').open=false;$('verificationPanel').hidden=false;$('verificationDetails').hidden=true;
+  $('verificationStatus').className='hint';$('verificationStatus').textContent='Reconstructing and verifying the formal dialogue locally…';
+  updateViewControls();
+  try{
+    const response=await fetch('/replay/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trace:target})});
+    if(!response.ok)throw Error('Local verification request failed. Is the updated server running?');
+    const report=await response.json();
+    if(token!==verificationToken||record!==target)return;
+    if(typeof report.verified!=='boolean')throw Error('Unexpected verification response.');
+    verification=report;
+    $('verificationStatus').className=report.verified?'status':'error';
+    $('verificationStatus').textContent=report.verified?`${isNaturalPolicy(target.interface_policy)?'Recorded candidates verified':'Verified'}: ${report.moves_checked} moves, ${report.states_checked} states · 0 new API calls. Dialogue: ${report.outcome?.status||'unknown'}.`:`Not verified: ${report.message}${report.mismatch_path?' ('+report.mismatch_path+')':''}`;
+    $('verificationJson').textContent=JSON.stringify(report,null,2);$('verificationDetails').hidden=false;
+  }catch(err){if(token===verificationToken&&record===target){$('verificationStatus').className='error';$('verificationStatus').textContent=err.message;}}
+  finally{if(token===verificationToken){verifying=false;updateViewControls();}}
+};
+$('saveVerification').onclick=()=>{
+  if(!verification)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(verification,null,2)],{type:'application/json'}));
+  const a=el('a');a.href=url;a.download='verification-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('openTrace').onclick=()=>$('traceFile').click();
+$('traceFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const r=JSON.parse(await f.text());validate(r);
+    mode='saved';clearView();
+    $('archiveNotice').textContent='Saved trace: '+f.name+' · Read-only; chat is unchanged.';
+    $('archiveNotice').hidden=false;
+    load(r);
+  }catch(err){graphError('Could not open trace: '+err.message);}
+  finally{e.target.value='';$('graphMenu').open=false;}
+};
+$('returnLive').onclick=async()=>{
+  mode='live';$('archiveNotice').hidden=true;clearView();
+  if(session)await sync(session,lastRevision);
+};
+$('retryGraph').onclick=()=>sync(session,lastRevision);
+$('latest').onclick=()=>select(record.turns.length,true);
+$('download').onclick=()=>{if(!record||loadingTrace)return;const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='dialogue-'+scenarioFileKey(record)+'-'+new Date().toISOString().replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('graphMenu').open=false;};
+updateViewControls();
+return {sync,clear};
+})();
+
+</script>
+<script src="/session-setup.js"></script>
+<script src="/chat-view.js"></script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);let sid=null,rev=0,st=null,inFlight=false,suggestedIndex=-1,renderedSid=null,renderedMessages=[],pendingRow=null;
+const {statusText, setCase, error, request, element, appendMessage} =
+  createChatView({workspace: true, isBusy: () => inFlight, setBusy});
+function setBusy(on){inFlight=on;$('busy').hidden=!on;for(const b of document.querySelectorAll('#chatPanel button'))b.disabled=on;$('raw').disabled=on;$('review').disabled=on;dialogueSetup.setBusy(on);if(!on&&st)$('abort').disabled=st.status!=='running';updateOptionControl();}
+const dialogueSetup=createDialogueSetup(setCase);
+
+function selectedResponse(){
+  const value=$('options').value;
+  return value===''?undefined:st?.options.find(o=>String(o.index)===value);
+}
+function updateOptionControl(){
+  const menu=$('options'),button=$('useOption'),choice=selectedResponse();
+  const available=st?.status==='running'&&st.options.length>0;
+  const confirming=!!choice&&choice.index===suggestedIndex;
+  menu.disabled=inFlight||!available;button.disabled=menu.disabled||!choice;
+  menu.classList.toggle('suggested',confirming);
+  menu.title=choice?.label||st?.guidance||'Choose a response';
+  button.textContent=confirming?'Confirm':'Choose';
+  button.classList.toggle('confirm',confirming);
+}
+function clearSuggestion(){
+  if(suggestedIndex>=0&&$('options').value===String(suggestedIndex))$('options').value='';
+  suggestedIndex=-1;$('proposal').textContent='';clearPendingMessage();updateOptionControl();
+}
+function resizeDraft(){
+  const input=$('raw');input.style.height='34px';
+  input.style.height=Math.max(34,Math.min(96,(input.scrollHeight||0)+2))+'px';
+}
+async function useResponse(){
+  const choice=selectedResponse();if(inFlight||!choice||st?.status!=='running')return;
+  const confirming=suggestedIndex===choice.index;
+  showPendingMessage(confirming?$('raw').value.trim():choice.label,'Sending…');
+  try{
+    const next=await request(`/sessions/${sid}/turn`,{revision:rev,index:choice.index,confirm:confirming});
+    $('raw').value='';show(next);
+  }catch(e){setPendingStatus('Delivery unconfirmed');error(e);inspector.sync(sid,rev);}
+}
+$('options').onchange=updateOptionControl;
+$('useOption').onclick=useResponse;
+function scrollChatToBottom(){
+  const scroll=() => {const messages=$('messages');messages.scrollTop=messages.scrollHeight;};
+  scroll();requestAnimationFrame(scroll);
+}
+function clearPendingMessage(){
+  if(!pendingRow)return;
+  // A provisional row is deliberately not part of renderedMessages. The
+  // authoritative server suffix replaces it on commitment, not duplicates it.
+  $('messages').replaceChildren(...Array.from($('messages').children).filter(row=>row!==pendingRow));
+  pendingRow=null;$('welcome').hidden=$('messages').children.length!==0;
+}
+function showPendingMessage(text,phase){
+  clearPendingMessage();
+  pendingRow=appendMessage({agent:'ua',text,pending:phase,formal:false});
+  $('welcome').hidden=true;scrollChatToBottom();
+}
+function setPendingStatus(phase){
+  if(pendingRow)pendingRow.children[0].children[0].textContent='You · '+phase;
+}
+function appendServerMessages(messages){
+  // The server supplies the full immutable history. Append the new suffix
+  // instead of rebuilding every message, retaining any local abstentions.
+  const samePrefix=renderedSid===sid && renderedMessages.length<=messages.length &&
+    renderedMessages.every((m,i)=>JSON.stringify(m)===JSON.stringify(messages[i]));
+  if(!samePrefix){$('messages').replaceChildren();renderedMessages=[];}
+  const added=messages.slice(renderedMessages.length);
+  for(const m of added)appendMessage(m);
+  renderedSid=sid;renderedMessages=messages.slice();
+  $('welcome').hidden=$('messages').children.length!==0;
+  return added.length>0;
+}
+function show(s){clearPendingMessage();st=s;rev=s.revision;if(s.scenario_view)setCase(s.scenario_view.label,s.scenario_view.description);suggestedIndex=-1;$('setup').hidden=true;$('dialogue').hidden=false;$('sessionMeta').hidden=false;$('sessionActions').hidden=false;$('status').textContent=statusText[s.status]||s.status;$('budget').textContent=`Formal moves: ${s.formal_moves} / ${s.budget} · ${({pen_nep:"EUM (PEN + NEP)",minimal:"Six-dependency ablation",pen:"PEN-only ablation",nep:"NEP-only ablation"})[s.observation_model]}${s.natural_conversation?' · Natural conversation':''}`;const posted=appendServerMessages(s.messages);
+  $('options').replaceChildren();$('proposal').textContent='';$('composer').hidden=s.status!=='running';$('textEntry').hidden=!s.openai;$('guidance').textContent=s.guidance||'';$('abort').disabled=s.status!=='running';$('statusNote').hidden=s.status==='running';$('statusNote').textContent=s.status==='success'?'The dialogue goal and required verification properties were satisfied.':statusText[s.status]||s.status;
+  const placeholder=element('option','','Choose a response…');placeholder.value='';$('options').append(placeholder);
+  for(const o of s.options){const option=element('option','',o.label);option.value=String(o.index);$('options').append(option);}
+  $('options').value='';updateOptionControl();resizeDraft();$('trace').href=`/sessions/${sid}/trace`;
+  if(posted)scrollChatToBottom();
+  inspector.sync(sid,s.revision);
+}
+$('start').onclick=async()=>{try{const s=await request('/sessions',dialogueSetup.payload());sid=s.session_id;$('raw').value='';show(s);}catch(e){error(e);}};
+async function send(){
+  if(inFlight)return;
+  const raw=$('raw').value.trim();
+  if(!raw){error(Error('Enter a message first.'));return;}
+  clearSuggestion();
+  const review=$('review').checked;
+  // Render synchronously before the first network wait, including interpretation.
+  showPendingMessage(raw,review?'Interpreting…':'Sending…');
+  try{
+    if(review){
+      const p=await request(`/sessions/${sid}/interpret`,{revision:rev,text:raw});
+      if(p.routing_exchange){$('raw').value='';show(p.state);inspector.sync(sid,rev,true);return;}
+      const proposed=st.options.find(o=>o.index===p.index);
+      suggestedIndex=proposed?p.index:-1;
+      $('options').value=proposed?String(p.index):'';
+      $('proposal').textContent=proposed?'Suggested interpretation: '+proposed.label+'. Confirm or choose another response.':'I could not ground this message in a supported move. Rephrase it or choose a response.';
+      setPendingStatus(proposed?'Awaiting confirmation':'Not submitted');
+      updateOptionControl();inspector.sync(sid,rev);
+    }else{
+      const response=await request(`/sessions/${sid}/message`,{revision:rev,text:raw});
+      if(response.accepted||response.routing_exchange){
+        $('raw').value='';show(response.state);
+        if(response.routing_exchange)inspector.sync(sid,rev,true);
+      }else{
+        clearPendingMessage();$('welcome').hidden=true;
+        appendMessage({agent:'ua',formal:false,text:raw});
+        appendMessage({agent:'interface',formal:false,text:response.reply});
+        $('raw').value='';resizeDraft();scrollChatToBottom();inspector.sync(sid,rev,true);
+      }
+    }
+  }catch(e){
+    setPendingStatus('Delivery unconfirmed');error(e);inspector.sync(sid,rev);
+  }
+}
+$('send').onclick=send;$('raw').addEventListener('input',()=>{clearSuggestion();resizeDraft();});$('review').addEventListener('change',clearSuggestion);$('raw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});$('abort').onclick=async()=>{try{show(await request(`/sessions/${sid}/abort`,{}));}catch(e){error(e);}};
+$('restart').onclick=async()=>{try{if(st?.status==='running')await request(`/sessions/${sid}/abort`,{});sid=null;st=null;rev=0;clearSuggestion();$('setup').hidden=false;$('dialogue').hidden=true;$('sessionMeta').hidden=true;$('sessionActions').hidden=true;$('sessionActions').open=false;$('error').hidden=true;dialogueSetup.preview();inspector.clear();}catch(e){error(e);}};
+request('/config').then(c=>dialogueSetup.configure(c)).catch(error);
+
+</script></body></html>
