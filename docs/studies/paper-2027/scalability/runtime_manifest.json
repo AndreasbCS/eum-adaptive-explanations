@@ -1,0 +1,8 @@
+{
+  "csv_sha256": "a89a15987ca7a46ec10d183a54432132e2547ca0e87b770559fb884c04762d7d",
+  "measurements": 4900,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repetitions_per_cell": 7,
+  "scope": "Warm randomized blocks, alternating negative/positive script, actual scoped quotient trajectory including conditional bound and protocol check. IQR of technical repeats; configurations can have different dialogue length. Not unrestricted engine timing.",
+  "source_sha256": "a45a0402a5d3f5fc398c73f7755495565baa7c6b1f26e4f65b22094c999de41b"
+}

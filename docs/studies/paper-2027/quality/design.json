@@ -1,0 +1,43 @@
+{
+  "bootstrap_reps": 2000,
+  "budget": 48,
+  "conditions": [
+    "informative",
+    "withheld"
+  ],
+  "design_ranges": {
+    "acquisition": [
+      0.2,
+      0.85
+    ],
+    "noise": [
+      0,
+      0.25
+    ],
+    "prior": [
+      0,
+      0.75
+    ]
+  },
+  "execution_order": "Complete all profiles, policies and conditions per case. Interleaved fold/class case order.",
+  "mode": "overnight",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "planned_trials": 7200,
+  "policies": [
+    "adaptive",
+    "static",
+    "fixed_single_pass",
+    "ewma",
+    "check_and_retry",
+    "llm_selector"
+  ],
+  "primary_feedback_outcome": "paired informative-minus-withheld context_gain_auc",
+  "primary_outcome": "context_quality_auc (uniform formal move budget)",
+  "profiles_per_case": 4,
+  "schema": "iris_explanation_quality_v1",
+  "scope": "Held-out Iris task utility for synthetic public-fact recipients with heterogeneous interests, prior exposure, acquisition and confirmation noise. All policies share finite grounded bank, public declared goal topics, opening order, assessment cap and formal horizon. Prior facts originate only in pre-session public materials; synthetic recipient has no private task answers or EUM access. Withheld replaces confirmations with legal unclassified answers; it does not mask user requests or fabricate binary responses. This estimates the value of informative rather than unavailable confirmations, not the value of user feedback in general. Goal attainment is diagnostic for adaptive only; all common outcomes are independent of EUM strength. Topic-tag CSR is a restricted analogy to concept-level feedback satisfaction; omitted topics are not opened and protocol prevents presenting them as topics (cross-topic facts can still appear). Prior compatibility is semantic fact overlap, not human coherence. No measures of real user comprehension or preference satisfaction. Case-bootstrap intervals are descriptive, conditional on simulator, overlapping fitted folds and single selector snapshot. All completed matched cases included; no primary significance tests.",
+  "seed": 20261227,
+  "threshold": "4/5",
+  "xai_backend": "exact",
+  "case_count": 150
+}

@@ -1,0 +1,35 @@
+{
+  "additional_grid_denominator": 200,
+  "composed_classifications": 77000000,
+  "new_local_trajectory_executions": 27200,
+  "plan": {
+    "bank": 3,
+    "probability_denominator": 200,
+    "reference_samples_per_condition": 64,
+    "replicates": 10000,
+    "runtime_repetitions": 7,
+    "scale_max_topics": 100,
+    "scale_probability": "9/10",
+    "schema_version": 1,
+    "thresholds": [
+      "4/5",
+      "9/10"
+    ],
+    "topics": 5
+  },
+  "reversal_points": 201,
+  "scope": "Generated independent-topic fixture, binary exogenous responses. Paired seed-based classifications, not independent human observations or actual execution of all composed dialogues. All bands pointwise; cost conditional on success except explicitly labelled restricted completion effort.",
+  "source": "20261225T092657299600Z",
+  "source_manifest_sha256": "2b0ec3497a9a51fc818771e5c4ec35957b5e33a020e4bb5f91f04ef79195339a",
+  "threshold_points": 96,
+  "verification": {
+    "finite_budget": 336,
+    "local_cache": 413,
+    "positive_weight": 182,
+    "replayed_probability": 2814,
+    "replayed_topics": 1400,
+    "reversal": 147,
+    "threshold": 231
+  },
+  "weight_points": 201
+}

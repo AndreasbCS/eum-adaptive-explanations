@@ -1,0 +1,7 @@
+# Original archived CSVs have CRLF. Preserve their byte-level provenance across clones.
+scalability/** -text
+quality/** -text
+figures/** -text
+tables/** -text
+provenance.json -text
+SHA256SUMS text eol=lf

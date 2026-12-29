@@ -1,0 +1,14 @@
+{
+  "complete_multi_topic_composition_checks": 2048,
+  "distinct_seed_ids_per_cell": 10000,
+  "distinct_temporal_policy_threshold_conditions": 32,
+  "full_engine_audits": 48,
+  "local_history_dialogues": 2048,
+  "max_abs_sample_minus_exact_probability": 0.014949468659976428,
+  "probability_cells": 6432,
+  "probability_matched_classifications": 64320000,
+  "scale_cells": 3200,
+  "scale_matched_classifications": 32000000,
+  "scope": "Exact composition for independent generated topics only, exogenous binary grades, fixed weights, one shared consistent operation. Matched seeds are synthetic response processes, not people; bands are pointwise Monte Carlo uncertainty or explicitly labelled IQR. Dependency profiles other than pen_nep are experimental non-normative ablations. Success composition is empirically checked against actual multi-topic dialogues. No claim of general engine equivalence, actual learning, or causal effect of remedial text.",
+  "seconds": 51.386332000023685
+}

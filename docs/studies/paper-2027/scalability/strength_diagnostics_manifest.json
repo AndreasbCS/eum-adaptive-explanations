@@ -1,0 +1,5 @@
+{
+  "csv_sha256": "4d12c7696e610568095311b87010ea74cb09e886c33b716da70cf13fb4ceda1b",
+  "scope": "Max within-history directional change in U following opposite evidence; zero if no such response or positive directional change. Forced complete local history, not actual stopped trajectory; unconditional expectation. Bands: pointwise normal-approximation 95% Monte Carlo mean intervals.",
+  "source_sha256": "72fdcaf874b7fd7a51b1ed118490af8c70743f26b7331761abe614f5b73c647b"
+}

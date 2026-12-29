@@ -1,0 +1,866 @@
+[
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "minimal",
+      "probability": "3/4",
+      "seed": 711,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 23,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "minimal",
+      "probability": "3/4",
+      "seed": 712,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "minimal",
+      "probability": "3/4",
+      "seed": 713,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 20,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 10,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 19,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "minimal",
+      "probability": "3/4",
+      "seed": 714,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "minimal",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen",
+      "probability": "3/4",
+      "seed": 715,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 23,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen",
+      "probability": "3/4",
+      "seed": 716,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen",
+      "probability": "3/4",
+      "seed": 717,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 19,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 10,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 19,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen",
+      "probability": "3/4",
+      "seed": 718,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "nep",
+      "probability": "3/4",
+      "seed": 719,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 22,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "nep",
+      "probability": "3/4",
+      "seed": 720,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "nep",
+      "probability": "3/4",
+      "seed": 721,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 15,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 10,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 19,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "nep",
+      "probability": "3/4",
+      "seed": 722,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen_nep",
+      "probability": "3/4",
+      "seed": 723,
+      "strategy": "fixed_twice",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 23,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_twice",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen_nep",
+      "probability": "3/4",
+      "seed": 724,
+      "strategy": "fixed_threshold",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 15,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "fixed_threshold",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 12,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 16,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen_nep",
+      "probability": "3/4",
+      "seed": 725,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive_no_remedy",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 10,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 3,
+      "budget": 30,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 1,
+      "user_profile": "alternating",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 19,
+    "status": "aborted"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 40,
+      "dependency_profile": "pen_nep",
+      "probability": "3/4",
+      "seed": 726,
+      "strategy": "adaptive",
+      "threshold": "4/5",
+      "topics": 2,
+      "user_profile": "stochastic",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "success"
+  },
+  {
+    "config": {
+      "bank": 2,
+      "budget": 24,
+      "dependency_profile": "pen_nep",
+      "probability": "1/2",
+      "seed": 0,
+      "strategy": "adaptive",
+      "threshold": "9/10",
+      "topics": 1,
+      "user_profile": "negative_then_positive",
+      "weight_negative": "3/5",
+      "weight_positive": "3/5"
+    },
+    "full_audit_and_exact_equivalence": true,
+    "moves": 11,
+    "status": "aborted"
+  }
+]

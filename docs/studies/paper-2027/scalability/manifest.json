@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "data_sha256": {
+    "composition_validation.json": "f5fa7d62d6f64548d804a0395c2664e350a720d7ab6d9137703b0c154f1c9179",
+    "exhaustive_reference.json": "282ea6f003fa8dce64a1377cea2214186a083d9c77280e2aad4a4e952f203239",
+    "local_histories.csv": "4a41aabdeaf489db5ad467c4ac6318f301fea34664ac0dfa62c0a67ab8761848",
+    "paired_contrasts.csv": "15b5ca9ca9f8355d376f7f1bd2b5ee3007858f97b59edcc9fcff654c39639214",
+    "plan.json": "5e0e5b385d9ed83f9adca2a184d567b03d6553517b86dee97677b0a3bd30d82b",
+    "probability_summary.csv": "8e9b6a5c52912db44981fcf1ae88cb04dca1f2b98ac3a5e9c12b4f57271ee9de",
+    "recency_diagnostics.csv": "4a274635c6faf8073b3cacd3ef765243973ce3206ecc46d91b03ad439618b359",
+    "summary.json": "6344699e37a964a00e3bd3d4244c5f722e42dcb60133a404f30fdc6a0afa687d",
+    "topic_scale_summary.csv": "806250705821cf191724b0f690b7393a6c095d6f27355277ee79c603c152c2ed"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "scope": "Exact composition for independent generated topics only, exogenous binary grades, fixed weights, one shared consistent operation. Matched seeds are synthetic response processes, not people; bands are pointwise Monte Carlo uncertainty or explicitly labelled IQR. Dependency profiles other than pen_nep are experimental non-normative ablations. Success composition is empirically checked against actual multi-topic dialogues. No claim of general engine equivalence, actual learning, or causal effect of remedial text.",
+  "source_sha256": {
+    "dialogue.py": "67cb360229199b740f68acee77e23c9d20a5dc5bb607ff94a74f3cd1f85dd009",
+    "dialogue_ablation_plots.py": "27b4644c90c8cb4db84fff0fc1cab886a6aab7cb301bb535b9368ad0cefd3040",
+    "dialogue_ablation_reference.py": "9a759471a4725d047fb9cdf5143d59059ea8f8ee3586ae1d15f04cbc2293a358",
+    "dialogue_ablation_runtime.py": "a45a0402a5d3f5fc398c73f7755495565baa7c6b1f26e4f65b22094c999de41b",
+    "dialogue_ablation_study.py": "9b309b715883102eaaf2c3613f98c1717d9fc32e769e9e6265c2a808462407a8",
+    "dialogue_evaluation.py": "7b44e5eeda22d22eefb219f32bd8cea1717963b89767760b2b993d9845bba0bc",
+    "engine.py": "5e863ab23438cfcc37dc5c0617ab8d34b9131af6d288f55961f797387a3a876e",
+    "eum.py": "ade52db20a8c9464f887de21d45bf2fbc5f8c3059c6c7b84ddc59774e8393e1a",
+    "eum_structure.py": "818b72743267b8d053280c3b9c60b87d0c18a6801dbed8409a7ca5156efeecd4",
+    "scaled_dialogue.py": "59869db052fcefed544b2b2dc466b6a20a140c59f209c5dbea92b75818be87dd",
+    "scenario.py": "c5733fd357199bd9d3cd5f99d1c3f06e33dd8df2b23d91a04fd598b96bf8e5e6"
+  }
+}

@@ -124,6 +124,35 @@ python run_experiments.py analyze --experiment results/experiments/pilot
 
 Choose an unused output directory. Verification checks source provenance and runtime versions. Read the [compatibility notes](docs/COMMANDS.md#resuming-prior-runs) before resuming older runs.
 
+
+## Experimental results and reproducibility
+
+[Experimental data, figures and analyses](docs/studies/paper-2027/README.md)
+are available for the two experiments reported in our 2027 paper
+(currently under review).
+
+- **Goal attainment and scalability.** Computational performance,
+  goal attainability, and ablations of EUM dependencies and
+  explanation strategies.
+- **Explanation quality.** Evaluation of six explanation strategies
+  across 7,200 simulated dialogues on the Iris dataset, using
+  measures of context, controllability and coherence.
+
+To reproduce the reported figures and tables from the archived
+experimental data, run:
+
+```bash
+python -m experiments.paper-2027 --recompose
+```
+
+No API credentials are required.
+
+For instructions on rerunning the experiments, see
+- [Dialogue ablations](docs/studies/DIALOGUE_ABLATIONS.md)
+- [Ablation comparisons](docs/studies/DIALOGUE_ABLATION_COMPARISON.md),
+- [Explanation quality study](docs/studies/EXPLANATION_QUALITY_STUDY.md)
+- [Dialogue quality analysis](docs/studies/DIALOGUE_QUALITY_ANALYSIS.md).
+
 ## Repository layout
 
 ```text
