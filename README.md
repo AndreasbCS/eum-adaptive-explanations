@@ -1,8 +1,35 @@
-# Adaptive explanation dialogues
+# Adaptive Explanation Dialogues
 
-Explore why a model made a prediction, ask what would change it, and inspect how the explainer uses feedback to decide what to do next. This research prototype includes a synthetic machine-inspection classifier and an Iris species classifier.
+Explainable Artificial Intelligence (XAI) methods provide explanations
+of how machine learning models arrive at their predictions. However,
+different users may require different explanations of the same
+prediction, depending on their prior knowledge, current understanding
+and information needs.
 
-The workspace displays the **chat**, the **formal dialogue** and the **explanation user model (EUM)** side by side. Select a move to see the arguments and strengths at that point in the dialogue. The EUM uses a quantitative bipolar argumentation framework (QBAF) to estimate knowledge, understanding and need for each topic.
+This project implements a formal framework for adaptive explanation
+dialogues between a user and an explainer agent. The explainer uses
+feedback obtained throughout the dialogue to maintain an Explanation
+User Model (EUM), representing the user's estimated knowledge,
+understanding and need for explanations across different topics.
+The EUM is based on Quantitative Bipolar Argumentation Frameworks
+(QBAFs), allowing supporting and conflicting evidence about the user
+to be incorporated as the dialogue progresses.
+
+The explainer uses this model to guide its explanation strategy,
+including what to explain, when to assess understanding and which
+topics to revisit. A formal dialogue protocol governs the interaction,
+while existing XAI methods provide the evidence underlying the
+explanations. Large language models (LLMs) optionally support
+natural-language interaction.
+
+The implementation includes:
+
+- A formal dialogue engine and adaptive explanation strategies.
+- An argumentation-based user model with incremental updates.
+- Integration with XAI methods and large language models.
+- An interactive workspace displaying the conversation, formal
+  dialogue moves and evolving user model.
+- Automated verification, dialogue replay and experimental evaluation.
 
 [Quick start](#quick-start) · [Architecture](#architecture) · [Optional integrations](#optional-integrations) · [Tests](#tests) · [Experiments](#research-and-reproduction) · [Developer guides](#developer-documentation)
 
