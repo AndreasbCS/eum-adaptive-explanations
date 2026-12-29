@@ -6,6 +6,8 @@ Explanation User Model (EUM) based on Quantitative Bipolar Argumentation
 Frameworks (QBAFs) and adapts its explanation strategy according to
 the user's estimated knowledge, understanding and information needs.
 
+**[ The related paper is undergoing review (2027) ]**
+
 The implementation includes:
 
 - A formal dialogue engine and adaptive explanation strategies.
