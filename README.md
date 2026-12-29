@@ -1,32 +1,16 @@
 # Adaptive Explanation Dialogues
 
-Explainable Artificial Intelligence (XAI) methods provide explanations
-of how machine learning models arrive at their predictions. However,
-different users may require different explanations of the same
-prediction, depending on their prior knowledge, current understanding
-and information needs.
-
 This project implements a formal framework for adaptive explanation
-dialogues between a user and an explainer agent. The explainer uses
-feedback obtained throughout the dialogue to maintain an Explanation
-User Model (EUM), representing the user's estimated knowledge,
-understanding and need for explanations across different topics.
-The EUM is based on Quantitative Bipolar Argumentation Frameworks
-(QBAFs), allowing supporting and conflicting evidence about the user
-to be incorporated as the dialogue progresses.
-
-The explainer uses this model to guide its explanation strategy,
-including what to explain, when to assess understanding and which
-topics to revisit. A formal dialogue protocol governs the interaction,
-while existing XAI methods provide the evidence underlying the
-explanations. Large language models (LLMs) optionally support
-natural-language interaction.
+dialogues in Explainable AI (XAI). An explainer agent maintains an
+Explanation User Model (EUM) based on Quantitative Bipolar Argumentation
+Frameworks (QBAFs) and adapts its explanation strategy according to
+the user's estimated knowledge, understanding and information needs.
 
 The implementation includes:
 
 - A formal dialogue engine and adaptive explanation strategies.
 - An argumentation-based user model with incremental updates.
-- Integration with XAI methods and large language models.
+- Integration with XAI methods and large language models (LLMs).
 - An interactive workspace displaying the conversation, formal
   dialogue moves and evolving user model.
 - Automated verification, dialogue replay and experimental evaluation.
